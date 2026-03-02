@@ -4,6 +4,7 @@ import { Mail, Phone, Heart, Send, MapPin } from "lucide-react";
 import Button from "../../Components/Button";
 import { FaTiktok, FaYoutube, FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import SectionHeader from "../../Components/SectionHeader";
+import TiktokModal from "../../Components/TiktokModal";
 
 const Contact = () => {
   const contactInfo = [
@@ -37,12 +38,14 @@ const Contact = () => {
     },
   ];
 
+  const [isTiktokModalOpen, setIsTiktokModalOpen] = React.useState(false);
+
   const socialMedia = [
     {
       icon: <FaYoutube />,
       label: "YouTube",
       name: "Sekolah Islam Bina Insani",
-      href: "https://www.instagram.com/sekolah.islam.bina.insani?igsh=MWFpcDJkdmV3aW55Zg==",
+      href: "https://www.youtube.com/@SekolahIslamBinaInsani",
     },
     {
       icon: <FaInstagram />,
@@ -54,7 +57,10 @@ const Contact = () => {
       icon: <FaTiktok />,
       label: "TikTok",
       name: "Sekolah Islam Bina Insani",
-      href: "https://www.tiktok.com/@sekolahislambinainsani?_r=1&_t=ZS-92PRqnyAJj5",
+      onClick: (e) => {
+        e.preventDefault();
+        setIsTiktokModalOpen(true);
+      },
     },
   ];
 
@@ -64,7 +70,11 @@ const Contact = () => {
       <section className="bg-[#0A7D54] py-20 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl opacity-60 -mr-48 -mt-48"></div>
         <div className="container mx-auto px-6 text-center relative z-10">
-          <SectionHeader title="Hubungi Kami" subtitle="Kontak & Informasi" light={true} />
+          <SectionHeader
+            title="Hubungi Kami"
+            subtitle="Kontak & Informasi"
+            light={true}
+          />
           <p className="text-gray-200 text-lg max-w-2xl mx-auto -mt-8">
             Punya pertanyaan atau ingin mendaftarkan putra-putri Anda? Kami siap
             membantu memberikan informasi terbaik untuk masa depan Ananda.
@@ -120,8 +130,9 @@ const Contact = () => {
                     <motion.a
                       key={index}
                       href={social.href}
+                      onClick={social.onClick}
                       whileHover={{ y: -5 }}
-                      className="flex items-center gap-3 px-6 py-3 rounded-full bg-primary/5 text-primary font-bold border border-primary/10 hover:bg-primary hover:text-white transition-all shadow-sm"
+                      className="flex items-center gap-3 px-6 py-3 rounded-full bg-primary/5 text-primary font-bold border border-primary/10 hover:bg-primary hover:text-white transition-all shadow-sm cursor-pointer"
                     >
                       {social.icon}
                       <span>{social.label}</span>
@@ -151,9 +162,9 @@ const Contact = () => {
                   const text = `Halo Admin Bina Insani,\n\nNama: ${name}\nWA: ${whatsapp}\nSubjek: ${subject}\n\nPesan:\n${message}`;
                   window.open(
                     `https://wa.me/6285936572722?text=${encodeURIComponent(
-                      text
+                      text,
                     )}`,
-                    "_blank"
+                    "_blank",
                   );
                 }}
               >
@@ -255,6 +266,11 @@ const Contact = () => {
           </div>
         </div>
       </section>
+
+      <TiktokModal
+        isOpen={isTiktokModalOpen}
+        onClose={() => setIsTiktokModalOpen(false)}
+      />
     </div>
   );
 };
